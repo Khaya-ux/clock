@@ -8,14 +8,16 @@ body {
   margin: 0;
   color: white;
   font-family: Arial, sans-serif;
+  transition: background 0.3s, color 0.3s;
 }
 
 .clock {
   display: flex;
   gap: 10px;
+  align-items: center;
 }
 
-.time {
+.time, .ampm {
   background: #222;
   color: #fff;
   font-size: 8vw;
@@ -24,6 +26,7 @@ body {
   border-radius: 10px;
   box-shadow: 0 5px 10px rgba(0,0,0,0.7);
   position: relative;
+  transition: background 0.3s, color 0.3s;
 }
 
 .time::before {
@@ -42,4 +45,39 @@ body {
   letter-spacing: 5px;
   text-transform: uppercase;
   color: #bbb;
+  transition: color 0.3s;
+}
+
+/* Light mode */
+body.light {
+  background: white;
+  color: black;
+}
+
+body.light .time, 
+body.light .ampm {
+  background: #f0f0f0;
+  color: black;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+body.light .date {
+  color: #333;
+}
+
+#toggleMode {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #444;
+  color: white;
+  transition: background 0.3s, color 0.3s;
+}
+
+body.light #toggleMode {
+  background: #ddd;
+  color: black;
 }
